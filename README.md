@@ -136,11 +136,8 @@ pdm run python -m src.train --resume
 - ![Performance](docs/performance.png)
 - ![About](docs/about.png)
 
-## Tautan Demo Langsung
-Belum di-deploy. Setelah repositori di-push ke GitHub:
-1. Buka share.streamlit.io.
-2. Pilih repositori INSIGHTCARE-AI dengan main file src/app.py.
-3. Atur Advanced settings ke Python 3.12, lalu deploy dan ganti baris ini dengan URL publiknya.
+## Tautan Demo
+https://insurance-insightcareai.streamlit.app/
 
 ## Informasi Pengembang
  - **Nama: Bima Nalasakti Nugraha**
