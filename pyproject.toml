@@ -1,0 +1,19 @@
+[project]
+name = "insightcare-ai"
+version = "0.1.0"
+description = "Medical insurance risk classification (educational project)"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "pandas", "numpy", "scikit-learn", "joblib",
+    "tensorflow-cpu; sys_platform != 'darwin'", "tensorflow; sys_platform == 'darwin'",
+    "matplotlib", "seaborn", "plotly", "streamlit",
+]
+
+[dependency-groups]
+dev = ["pytest", "ipykernel", "nbformat", "nbclient"]
+
+[tool.pdm]
+distribution = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

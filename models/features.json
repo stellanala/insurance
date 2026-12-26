@@ -1,0 +1,22 @@
+[
+  "age",
+  "sex",
+  "region",
+  "income",
+  "education",
+  "marital_status",
+  "smoker",
+  "bmi",
+  "alcohol_freq",
+  "systolic_bp",
+  "diastolic_bp",
+  "ldl",
+  "chronic_count",
+  "hypertension",
+  "diabetes",
+  "asthma",
+  "copd",
+  "cardiovascular_disease",
+  "plan_type",
+  "network_tier"
+]

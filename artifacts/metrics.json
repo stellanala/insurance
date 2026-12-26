@@ -1,0 +1,238 @@
+{
+  "n_train": 80000,
+  "n_test": 20000,
+  "features": [
+    "age",
+    "sex",
+    "region",
+    "income",
+    "education",
+    "marital_status",
+    "smoker",
+    "bmi",
+    "alcohol_freq",
+    "systolic_bp",
+    "diastolic_bp",
+    "ldl",
+    "chronic_count",
+    "hypertension",
+    "diabetes",
+    "asthma",
+    "copd",
+    "cardiovascular_disease",
+    "plan_type",
+    "network_tier"
+  ],
+  "selection_scores": {
+    "age": 0.38333,
+    "chronic_count": 0.33115,
+    "smoker": 0.12187,
+    "bmi": 0.06126,
+    "sex": 0.0,
+    "income": 0.0,
+    "urban_rural": 0.0,
+    "education": 0.0,
+    "marital_status": 0.0,
+    "household_size": 0.0,
+    "employment_status": 0.0,
+    "dependents": 0.0,
+    "region": 0.0,
+    "alcohol_freq": 0.0,
+    "visits_last_year": 0.0,
+    "days_hospitalized_last_3yrs": 0.0,
+    "hospitalizations_last_3yrs": 0.0,
+    "systolic_bp": 0.0,
+    "diastolic_bp": 0.0,
+    "ldl": 0.0,
+    "medication_count": 0.0,
+    "hba1c": 0.0,
+    "plan_type": 0.0,
+    "deductible": 0.0,
+    "network_tier": 0.0,
+    "copay": 0.0,
+    "policy_term_years": 0.0,
+    "policy_changes_last_2yrs": 0.0,
+    "provider_quality": 0.0,
+    "hypertension": 0.0,
+    "diabetes": 0.0,
+    "asthma": 0.0,
+    "copd": 0.0,
+    "cardiovascular_disease": 0.0,
+    "cancer_history": 0.0,
+    "kidney_disease": 0.0,
+    "liver_disease": 0.0,
+    "arthritis": 0.0,
+    "mental_health": 0.0,
+    "proc_imaging_count": 0.0,
+    "proc_surgery_count": 0.0,
+    "proc_physio_count": 0.0,
+    "proc_consult_count": 0.0,
+    "proc_lab_count": 0.0,
+    "had_major_procedure": 0.0
+  },
+  "rf_permutation_importance": {
+    "age": 0.38129,
+    "sex": 0.0,
+    "region": 0.0,
+    "income": -9e-05,
+    "education": 2e-05,
+    "marital_status": 2e-05,
+    "smoker": 0.11933,
+    "bmi": 0.06055,
+    "alcohol_freq": -7e-05,
+    "systolic_bp": -9e-05,
+    "diastolic_bp": -5e-05,
+    "ldl": -5e-05,
+    "chronic_count": 0.34482,
+    "hypertension": 7e-05,
+    "diabetes": 0.0,
+    "asthma": 2e-05,
+    "copd": 0.0,
+    "cardiovascular_disease": 2e-05,
+    "plan_type": -2e-05,
+    "network_tier": 0.0
+  },
+  "best_model": "Random Forest",
+  "errors": {
+    "rf_only": 1,
+    "mlp_only": 28,
+    "both": 1
+  },
+  "models": {
+    "Random Forest": {
+      "best_params": {
+        "model__max_depth": 18,
+        "model__max_features": 0.5,
+        "model__min_samples_leaf": 3
+      },
+      "validation_f1": 0.9997110984847413,
+      "train": {
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "roc_auc": 0.9999999999999999,
+        "confusion_matrix": [
+          [
+            50575,
+            0
+          ],
+          [
+            0,
+            29425
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n    Low Risk     1.0000    1.0000    1.0000     50575\n   High Risk     1.0000    1.0000    1.0000     29425\n\n    accuracy                         1.0000     80000\n   macro avg     1.0000    1.0000    1.0000     80000\nweighted avg     1.0000    1.0000    1.0000     80000\n"
+      },
+      "test": {
+        "accuracy": 0.9999,
+        "precision": 1.0,
+        "recall": 0.9997281131049484,
+        "f1": 0.9998640380693405,
+        "roc_auc": 0.9999999892483828,
+        "confusion_matrix": [
+          [
+            12644,
+            0
+          ],
+          [
+            2,
+            7354
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n    Low Risk     0.9998    1.0000    0.9999     12644\n   High Risk     1.0000    0.9997    0.9999      7356\n\n    accuracy                         0.9999     20000\n   macro avg     0.9999    0.9999    0.9999     20000\nweighted avg     0.9999    0.9999    0.9999     20000\n"
+      }
+    },
+    "MLP": {
+      "best_params": {
+        "units": [
+          64,
+          32
+        ],
+        "dropout": 0.2,
+        "lr": 0.001,
+        "epochs": 45
+      },
+      "validation_f1": 0.9963759909399773,
+      "trials": [
+        {
+          "units": [
+            64,
+            32
+          ],
+          "dropout": 0.0,
+          "lr": 0.001,
+          "epochs": 42,
+          "validation_f1": 0.9905778181405381
+        },
+        {
+          "units": [
+            64,
+            32
+          ],
+          "dropout": 0.2,
+          "lr": 0.001,
+          "epochs": 45,
+          "validation_f1": 0.9963759909399773
+        },
+        {
+          "units": [
+            128,
+            64,
+            32
+          ],
+          "dropout": 0.2,
+          "lr": 0.001,
+          "epochs": 27,
+          "validation_f1": 0.9917355371900827
+        },
+        {
+          "units": [
+            128,
+            64
+          ],
+          "dropout": 0.1,
+          "lr": 0.003,
+          "epochs": 12,
+          "validation_f1": 0.98795728243581
+        }
+      ],
+      "train": {
+        "accuracy": 0.9994375,
+        "precision": 0.9994899693981639,
+        "recall": 0.9989804587935429,
+        "f1": 0.9992351491459166,
+        "roc_auc": 0.9999988657205098,
+        "confusion_matrix": [
+          [
+            50560,
+            15
+          ],
+          [
+            30,
+            29395
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n    Low Risk     0.9994    0.9997    0.9996     50575\n   High Risk     0.9995    0.9990    0.9992     29425\n\n    accuracy                         0.9994     80000\n   macro avg     0.9994    0.9993    0.9994     80000\nweighted avg     0.9994    0.9994    0.9994     80000\n"
+      },
+      "test": {
+        "accuracy": 0.99855,
+        "precision": 0.9979611254587468,
+        "recall": 0.9980967917346384,
+        "f1": 0.9980289539862707,
+        "roc_auc": 0.9999640788470275,
+        "confusion_matrix": [
+          [
+            12629,
+            15
+          ],
+          [
+            14,
+            7342
+          ]
+        ],
+        "classification_report": "              precision    recall  f1-score   support\n\n    Low Risk     0.9989    0.9988    0.9989     12644\n   High Risk     0.9980    0.9981    0.9980      7356\n\n    accuracy                         0.9986     20000\n   macro avg     0.9984    0.9985    0.9984     20000\nweighted avg     0.9986    0.9986    0.9986     20000\n"
+      }
+    }
+  }
+}
